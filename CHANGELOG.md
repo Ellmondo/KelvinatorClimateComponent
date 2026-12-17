@@ -4,6 +4,18 @@ All notable changes to **Kelvinator Climate Component**, relative to
 [DotEfekts/ElectroluxClimateComponent](https://github.com/DotEfekts/ElectroluxClimateComponent)
 at the point it was forked (master, ~Oct 2025).
 
+## [0.2.4] — 2026-12-17 — On and off timers
+
+### Added
+
+- **On timer and Off timer for each AC**, as number entities
+  (`number.<location>_air_conditioner_on_timer` / `_off_timer`), in minutes
+  left, 0 = not set. They read the unit's own countdown from its status
+  (`"timer": "HHMM|01|HHMM|00"`: on-timer, then off-timer), so timers set from
+  the remote or the app show up too. Setting a value sends it to the unit;
+  setting 0 clears that timer. Polled every 30 s (one status read covers
+  both timers). Maximum 23 h 59 min.
+
 ## [0.2.3] — 2026-10-29 — Silent commands after power-on
 
 ### Changed

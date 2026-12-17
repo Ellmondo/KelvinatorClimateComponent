@@ -27,7 +27,8 @@ Electrolux-branded units — this integration works with either.
 ## What it does
 
 Exposes each AC as a `climate` entity (power, mode, target temperature, fan
-speed, swing) plus a `switch` entity for the front-panel LED, by talking
+speed, swing), plus a `switch` entity for the front-panel LED and `number`
+entities for the on and off timers, by talking
 directly to the unit over your LAN using the same Broadlink protocol the
 Electrolux Home+ app uses — nothing leaves your network.
 
@@ -62,10 +63,11 @@ Full details in [CHANGELOG.md](CHANGELOG.md).
 ### Device and entity naming
 
 Each AC shows up as one device named **"Air Conditioner"**, with its Area
-set from the location you enter during setup, and two entities beneath it:
+set from the location you enter during setup, and four entities beneath it:
 
 - **`climate.<location>_air_conditioner`** — displays as just "Air Conditioner" (inherits the device name)
 - **`switch.<location>_air_conditioner_led`** — displays as "Air Conditioner LED", controls the unit's front-panel status light
+- **`number.<location>_air_conditioner_on_timer`** / **`_off_timer`** — minutes left on the unit's on- and off-timer (0 = not set); set a value to start a timer, 0 to clear it. Timers set from the remote or app show up here too
 
 So in the UI you get a clean "Living Room → Air Conditioner", while
 automations and scripts can reference the fully-qualified
@@ -119,7 +121,7 @@ separate change — open an issue if you want it.
 ## Known limitations
 
 - One AC per config entry — add each unit separately.
-- The underlying protocol (`electrolux.py`) supports sleep mode, self-clean, and on/off timers, but only power/mode/temperature/fan/swing and the LED switch are currently exposed as entities. Contributions welcome.
+- The underlying protocol (`electrolux.py`) supports sleep mode and self-clean, but only power/mode/temperature/fan/swing, the LED switch and the on/off timers are currently exposed as entities. Contributions welcome.
 - Local-only: there's no fallback to the Electrolux cloud API if the unit drops off your LAN.
 
 ## Credits

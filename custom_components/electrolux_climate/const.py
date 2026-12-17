@@ -16,5 +16,5 @@ DEFAULT_MIN = 17
 MAX_TEMP = 40
 DEFAULT_MAX = 30
 
-PLATFORMS: list[Platform] = [Platform.CLIMATE, Platform.SWITCH]
+PLATFORMS: list[Platform] = [Platform.CLIMATE, Platform.SWITCH, Platform.NUMBER]
 SCAN_INTERVAL = timedelta(seconds=5)
